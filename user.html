@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>User Panel</h2>
+
+<div class="card">
+    <h3>Place Order</h3>
+    <select id="restaurant"></select>
+    <button onclick="placeOrder()">Order</button>
+</div>
+
+<div class="card">
+    <h3>Your Orders</h3>
+    <ul id="orders"></ul>
+</div>
+</div>
+
+<script>
+function load(){
+ fetch("/restaurants").then(r=>r.json()).then(d=>{
+  restaurant.innerHTML=""
+  d.forEach(x=>restaurant.innerHTML+=`<option value=${x.id}>${x.name}</option>`)
+ })
+
+ fetch("/admin/orders").then(r=>r.json()).then(d=>{
+  orders.innerHTML=""
+  d.filter(o=>o.status=="Placed")
+   .forEach(o=>orders.innerHTML+=`
+    <li>
+     Order ${o.id}
+     <button onclick="cancel(${o.id})">Cancel</button>
+    </li>`)
+ })
+}
+
+function placeOrder(){
+ fetch("/order",{
+  method:"POST",
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({user_id:1,restaurant_id:restaurant.value})
+ }).then(()=>load())
+}
+
+function cancel(id){
+ fetch(`/order/${id}/cancel`,{method:"PUT"}).then(()=>load())
+}
+
+load()
+</script>
+
+</body>
+</html>

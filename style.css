@@ -1,0 +1,161 @@
+/* ================= GLOBAL ================= */
+body {
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    background: linear-gradient(120deg, #f6f9ff, #eef2ff);
+    margin: 0;
+    padding: 0;
+    color: #2c2c2c;
+}
+
+/* ================= LAYOUT ================= */
+.container {
+    width: 75%;
+    margin: auto;
+    padding: 40px 0;
+}
+
+.center {
+    text-align: center;
+}
+
+/* ================= HEADINGS ================= */
+h1 {
+    font-size: 40px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+    background: linear-gradient(to right, #ff6a00, #ee0979);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+h2 {
+    font-size: 26px;
+    color: #5f27cd;
+    margin-bottom: 15px;
+}
+
+h3 {
+    font-size: 20px;
+    color: #ff6a00;
+}
+
+/* ================= CARDS ================= */
+.card {
+    background: linear-gradient(145deg, #ffffff, #f3f6ff);
+    padding: 30px;
+    margin-bottom: 30px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+    border-left: 6px solid #5f27cd;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+}
+
+/* ================= INPUTS ================= */
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border-radius: 10px;
+    border: 1px solid #dcdde1;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s ease;
+    background: #ffffff;
+}
+
+input:focus, select:focus {
+    border-color: #5f27cd;
+    box-shadow: 0 0 0 4px rgba(95,39,205,0.15);
+}
+
+/* ================= BUTTONS ================= */
+button {
+    margin-top: 18px;
+    padding: 14px;
+    width: 100%;
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(238,9,121,0.45);
+}
+
+/* ================= LISTS ================= */
+ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 18px;
+}
+
+li {
+    background: linear-gradient(135deg, #fdfbfb, #ebedee);
+    padding: 16px 18px;
+    margin-top: 14px;
+    border-radius: 14px;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 5px solid #ff6a00;
+}
+
+/* ================= LINKS / HOME OPTIONS ================= */
+a {
+    display: block;
+    margin: 18px auto;
+    padding: 16px;
+    max-width: 360px;
+    background: linear-gradient(135deg, #5f27cd, #341f97);
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 600;
+    border-radius: 14px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(95,39,205,0.45);
+}
+
+/* ================= BADGES (Order Status) ================= */
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+}
+
+.status.Placed { background: #feca57; }
+.status.Accepted { background: #54a0ff; }
+.status.Preparing { background: #5f27cd; }
+.status.Delivered { background: #1dd1a1; }
+.status.Cancelled { background: #ee5253; }
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .container {
+        width: 92%;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+}

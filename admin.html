@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Admin Dashboard</h2>
+
+<div class="card">
+    <h3>Add Restaurant</h3>
+    <input id="resName" placeholder="Restaurant name">
+    <button onclick="addRestaurant()">Add</button>
+</div>
+
+<div class="card">
+    <h3>All Restaurants</h3>
+    <ul id="restaurants"></ul>
+</div>
+
+<div class="card">
+    <h3>All Orders</h3>
+    <ul id="orders"></ul>
+</div>
+</div>
+
+<script>
+function addRestaurant(){
+ fetch("/admin/add-restaurant",{
+   method:"POST",
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({name:resName.value})
+ }).then(()=>loadData())
+}
+
+function loadData(){
+ fetch("/restaurants").then(r=>r.json()).then(d=>{
+   restaurants.innerHTML=""
+   d.forEach(x=>restaurants.innerHTML+=`<li>${x.id} - ${x.name}</li>`)
+ })
+
+ fetch("/admin/orders").then(r=>r.json()).then(d=>{
+   orders.innerHTML=""
+   d.forEach(o=>orders.innerHTML+=`<li>Order ${o.id} - ${o.status}</li>`)
+ })
+}
+
+loadData()
+</script>
+
+</body>
+</html>

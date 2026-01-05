@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Restaurant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+<h2>Restaurant Panel</h2>
+
+<div class="card">
+    <ul id="orders"></ul>
+</div>
+</div>
+
+<script>
+function load(){
+ fetch("/admin/orders").then(r=>r.json()).then(d=>{
+  orders.innerHTML=""
+  d.forEach(o=>{
+    orders.innerHTML+=`
+    <li>
+     Order ${o.id} - ${o.status}
+     <select onchange="update(${o.id},this.value)">
+       <option>Accepted</option>
+       <option>Preparing</option>
+       <option>Delivered</option>
+     </select>
+    </li>`
+  })
+ })
+}
+
+function update(id,status){
+ fetch(`/order/${id}/status`,{
+  method:"PUT",
+  headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({status})
+ })
+}
+
+load()
+</script>
+
+</body>
+</html>
